@@ -25,9 +25,9 @@ function render(){
   ${r.score!=null?`· confidence ${Math.round(r.score*100)}%`:''} ${r.kinds.length?'· high-stakes: '+r.kinds.join(', '):''}</div>
   <p>${r.resolution?.text??r.text}</p>
   ${r.status==='needs_check'?`<div data-i="${i}">
-   <button data-act="confirm">✓ This is right</button>${chipsFor(r)}
-   <button data-act="resign">↺ Re-sign this phrase</button>
-   <button data-act="hold">✋ Hold for interpreter</button>
+   <button data-act="confirm">This is right</button>${chipsFor(r)}
+   <button data-act="resign">Re-sign this phrase</button>
+   <button data-act="hold">Hold for interpreter</button>
    <button data-act="edit">Edit text (optional)</button></div>`
   :`<p class="badge">${r.status==='held'?'HELD FOR INTERPRETER':'VERIFIED'}</p>`}
  </div>`).join('');
@@ -41,6 +41,7 @@ function render(){
    if(regions[i].id && !regions[i].id.startsWith('seg_sample')) feedback(regions[i]);
    render(); });});
  $('#export').disabled=!canExport(regions);
+ const done=canExport(regions); $('#step2').classList.toggle('on',true); $('#step3').classList.toggle('on',done);
 }
 async function feedback(r){ try{ await fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},
  body:JSON.stringify({segment_id:r.id,rating:r.resolution?.action==='confirm'?'good':'bad',correction:r.resolution?.text})}); }catch{} }
@@ -48,10 +49,10 @@ $('#export').onclick=async()=>{
  const lines=receiptLines(regions);
  const body=lines.map(l=>`${l.time} [${l.badge}] ${l.text}`).join('\n');
  const hash=await sha256Hex(body);
- $('#receipt').innerHTML=`<h3>Signer-Verified English Check-In Summary</h3>
+ $('#receipt').innerHTML=`<span class="stamp">Signer verified</span><h3>Signer-Verified English Check-In Summary</h3>
  <p>With ASL Timestamp Reference · template: ${template} · ${new Date().toISOString()}</p>
  ${lines.map(l=>`<p><b>${l.time}</b> [${l.badge}] ${l.text}</p>`).join('')}
- <p>SHA-256: ${hash}</p>
+ <p class="hash">SHA-256: ${hash}</p>
  <p><i>Communication aid for check-in only. Not medical advice, not a certified interpreter. Confirm held items with a qualified interpreter.</i></p>
  <button onclick="window.print()">Print / save PDF</button>`;
 };

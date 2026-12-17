@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignReceipt — Signer-Verified Check-In</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>SignReceipt</h1><p class="sub">Confidence-gated ASL check-in. Uncertain phrases stop here, not at the front desk.</p>
+<p class="scope">Front-desk check-in and accommodation requests only. Not diagnosis, not consent, not a replacement for a qualified interpreter.</p></header>
+<main>
+<section class="card"><h2>1. Choose intake</h2>
+<div class="chips" id="templates">
+<button data-t="clinic">Clinic check-in</button><button data-t="pharmacy">Pharmacy pickup</button><button data-t="appointment">Appointment request</button></div>
+<p class="hint">Frame waist-up, landscape, good light. Sign at normal speed. Personal sign names may not be recognized.</p>
+<button id="sample" class="primary">Try sample clinic clip (zero credits)</button>
+<label class="upload">Or upload your signed clip (live, uses credits)
+<input type="file" id="file" accept="video/*"></label>
+<p id="status" role="status"></p></section>
+<section class="card" id="review" hidden><h2>2. Verify each phrase</h2>
+<p class="hint">Green = high confidence, no high-stakes words. Amber/red must be confirmed by tap, re-signed, or held for an interpreter. Typing is optional.</p>
+<div id="regions"></div></section>
+<section class="card"><h2>3. Receipt</h2>
+<button id="export" class="primary" disabled>Generate Signer-Verified English Check-In Summary</button>
+<div id="receipt"></div></section>
+</main>
+<script type="module" src="app.js"></script></body></html>

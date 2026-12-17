@@ -1,0 +1,5 @@
+{"mode":"sample-fixture","note":"Synthetic sample for zero-credit judge testing. Not a real recognition result.","model":"iris.5.glance (fixture)","wholeScore":0.62,"segments":[
+{"id":"seg_sample_1","start":0,"end":4.2,"text":"I need to check in for my appointment.","score":0.93},
+{"id":"seg_sample_2","start":4.2,"end":9.8,"text":"My chest has hurt for three days.","score":0.88},
+{"id":"seg_sample_3","start":9.8,"end":15.1,"text":"I have no allergies to penicillin.","score":0.41},
+{"id":"seg_sample_4","start":15.1,"end":19.0,"text":"Please write it down for me.","score":0.9}]}

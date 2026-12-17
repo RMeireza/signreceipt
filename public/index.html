@@ -1,21 +1,28 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SignReceipt — Signer-Verified Check-In</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>SignReceipt</h1><p class="sub">Confidence-gated ASL check-in. Uncertain phrases stop here, not at the front desk.</p>
-<p class="scope">Front-desk check-in and accommodation requests only. Not diagnosis, not consent, not a replacement for a qualified interpreter.</p></header>
+<header class="ticket-head">
+<div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="4" width="30" height="40" rx="3"/><path d="M15 14h18M15 21h18M15 28h11"/><circle cx="33" cy="34" r="7" class="stamp-c"/><path d="M30 34l2.2 2.2L36 32" class="stamp-t"/></svg>
+<div><p class="kicker">ASL front-desk check-in</p><h1>SignReceipt</h1></div></div>
+<p class="sub">Confidence-gated ASL check-in. Uncertain phrases stop here, not at the front desk.</p>
+<p class="scope"><strong>Scope guard:</strong> Front-desk check-in and accommodation requests only. Not diagnosis, not consent, not a replacement for a qualified interpreter.</p>
+<ol class="steps" aria-label="Progress"><li id="step1" class="on"><span>1</span>Choose</li><li id="step2"><span>2</span>Verify</li><li id="step3"><span>3</span>Receipt</li></ol>
+</header>
 <main>
-<section class="card"><h2>1. Choose intake</h2>
+<section class="card"><h2><span class="num">1</span> Choose intake</h2>
 <div class="chips" id="templates">
 <button data-t="clinic">Clinic check-in</button><button data-t="pharmacy">Pharmacy pickup</button><button data-t="appointment">Appointment request</button></div>
-<p class="hint">Frame waist-up, landscape, good light. Sign at normal speed. Personal sign names may not be recognized.</p>
-<button id="sample" class="primary">Try sample clinic clip (zero credits)</button>
-<label class="upload">Or upload your signed clip (live, uses credits)
+<div class="frame" aria-hidden="true"><div class="frame-box"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><svg viewBox="0 0 100 70"><circle cx="50" cy="20" r="9"/><path d="M28 62c2-16 10-24 22-24s20 8 22 24M22 44l14-8M78 44L64 36"/></svg></div>
+<p><strong>Frame waist-up, landscape, good light.</strong><br>Sign at normal speed. Personal sign names may not be recognized.</p></div>
+<button id="sample" class="primary">Try sample clinic clip <small>synthetic fixture · zero credits</small></button>
+<label class="upload">Or upload your signed clip <span>(live, uses credits)</span>
 <input type="file" id="file" accept="video/*"></label>
 <p id="status" role="status"></p></section>
-<section class="card" id="review" hidden><h2>2. Verify each phrase</h2>
-<p class="hint">Green = high confidence, no high-stakes words. Amber/red must be confirmed by tap, re-signed, or held for an interpreter. Typing is optional.</p>
+<section class="card" id="review" hidden><h2><span class="num">2</span> Verify each phrase</h2>
+<p class="hint"><b class="g">Green</b> = high confidence, no high-stakes words. <b class="a">Amber</b>/<b class="r">red</b> must be confirmed by tap, re-signed, or held for an interpreter. Typing is optional.</p>
 <div id="regions"></div></section>
-<section class="card"><h2>3. Receipt</h2>
+<section class="card receipt-card"><h2><span class="num">3</span> Receipt</h2>
 <button id="export" class="primary" disabled>Generate Signer-Verified English Check-In Summary</button>
-<div id="receipt"></div></section>
+<div id="receipt" aria-live="polite"></div></section>
 </main>
+<footer>Sample mode is a labeled synthetic fixture and spends zero credits. Live mode sends your clip to Sign-Speak IRIS 5.</footer>
 <script type="module" src="app.js"></script></body></html>

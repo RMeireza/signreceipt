@@ -21,13 +21,16 @@ button svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke
 .rows .sel svg{width:24px;height:24px}
 .rows button[aria-pressed=true]{background:#fdf3d7;border:2px solid var(--yellow-d)}
 .rows button[aria-pressed=true] .sel{visibility:visible}
-.frame{display:flex;gap:11px;align-items:flex-start;background:#fdf3d7;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
-.frame .cam{width:24px;height:24px;flex:none;fill:none;stroke:var(--amber);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.frame p{margin:0;line-height:1.5}
+.frame{background:#eefafa;border:1.5px solid #b9e6e2;border-radius:18px;padding:14px;margin:14px 0}
+.frame-view{background:#104f4a;border-radius:14px;overflow:hidden}
+.frame-view svg{display:block;width:100%;height:auto}
+.frame-view .corner{fill:none;stroke:var(--yellow);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.frame-view .signer{fill:none;stroke:#c9f2ec;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.frame p{margin:14px 4px 2px;line-height:1.5;font-size:17px}
+.frame strong{font-size:18px}
 .actions{font-size:18px;margin:16px 0 8px}
-button.primary{background:var(--yellow);border:2px solid var(--yellow-d);color:#231a02;font-weight:800;width:100%;margin:0;min-height:60px;font-size:17px;box-shadow:0 3px 0 var(--yellow-d)}
-button.primary small{display:block;font-weight:650;font-size:13px;margin-top:2px}
-button.primary svg{margin-right:8px}
+button.primary{background:#0e6b63;border:2px solid #0a5751;color:#fff;font-weight:800;width:100%;margin:0;min-height:68px;font-size:19px;border-radius:14px;box-shadow:0 3px 0 #083f3b}
+button.primary small{display:block;font-weight:650;font-size:14px;margin-top:3px;color:#d7f3ef}
 button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 .upload{display:block;margin-top:14px;font-weight:700;line-height:1.5}
 .upload span{font-weight:500;color:var(--muted)}

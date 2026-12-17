@@ -21,15 +21,16 @@ function chipsFor(r){
 function render(){
  $('#review').hidden=false;
  $('#regions').innerHTML=regions.map((r,i)=>`<div class="region ${r.level}">
-  <div><span class="badge">${r.level.toUpperCase()}</span> <span class="time">${fmt(r.start)}–${fmt(r.end)} ASL</span>
+  <div class="rhead"><div><span class="badge">${r.level.toUpperCase()}</span> <span class="time">${fmt(r.start)}–${fmt(r.end)} ASL</span>
   ${r.score!=null?`· confidence ${Math.round(r.score*100)}%`:''} ${r.kinds.length?'· high-stakes: '+r.kinds.join(', '):''}</div>
+  ${r.status!=='needs_check'?`<span class="pill${r.status==='held'?' held':''}">${r.status==='held'?'HELD':'VERIFIED'}</span>`:''}</div>
   <p>${r.resolution?.text??r.text}</p>
   ${r.status==='needs_check'?`<div data-i="${i}">
    <button data-act="confirm">This is right</button>${chipsFor(r)}
    <button data-act="resign">Re-sign this phrase</button>
    <button data-act="hold">Hold for interpreter</button>
    <button data-act="edit">Edit text (optional)</button></div>`
-  :`<p class="badge">${r.status==='held'?'HELD FOR INTERPRETER':'VERIFIED'}</p>`}
+  :''}
  </div>`).join('');
  document.querySelectorAll('#regions [data-i]').forEach(box=>{
   const i=+box.dataset.i;
@@ -41,7 +42,7 @@ function render(){
    if(regions[i].id && !regions[i].id.startsWith('seg_sample')) feedback(regions[i]);
    render(); });});
  $('#export').disabled=!canExport(regions);
- const done=canExport(regions); $('#step2').classList.toggle('on',true); $('#step3').classList.toggle('on',done);
+ const done=canExport(regions); $('#stepfoot').textContent=done?'Step 3 of 3 · Receipt':'Step 2 of 3 · Verify';
 }
 async function feedback(r){ try{ await fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},
  body:JSON.stringify({segment_id:r.id,rating:r.resolution?.action==='confirm'?'good':'bad',correction:r.resolution?.text})}); }catch{} }
@@ -49,10 +50,10 @@ $('#export').onclick=async()=>{
  const lines=receiptLines(regions);
  const body=lines.map(l=>`${l.time} [${l.badge}] ${l.text}`).join('\n');
  const hash=await sha256Hex(body);
- $('#receipt').innerHTML=`<span class="stamp">Signer verified</span><h3>Signer-Verified English Check-In Summary</h3>
+ $('#receipt').innerHTML=`<span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg></span><h3>Signer-Verified English Check-In Summary</h3>
  <p>With ASL Timestamp Reference · template: ${template} · ${new Date().toISOString()}</p>
  ${lines.map(l=>`<p><b>${l.time}</b> [${l.badge}] ${l.text}</p>`).join('')}
- <p class="hash">SHA-256: ${hash}</p>
+ <span class="stamp">Verified<br>check-in</span><p class="hash">SHA-256: ${hash}</p><div class="barcode" aria-hidden="true"></div>
  <p><i>Communication aid for check-in only. Not medical advice, not a certified interpreter. Confirm held items with a qualified interpreter.</i></p>
- <button onclick="window.print()">Print / save PDF</button>`;
+ <button class="print" onclick="window.print()">Print / save PDF</button>`;
 };
